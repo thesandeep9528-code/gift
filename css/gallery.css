@@ -1,0 +1,213 @@
+/* ─── Gallery Full Screen ─────────────────────────────── */
+.gallery-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 8000;
+    overflow: hidden;
+}
+
+.gallery-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffe6ea 0%, #f8b4c8 50%, #ab86cd 100%);
+    overflow-y: auto;
+    padding: 2rem 1rem 6rem;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-overlay.gallery-visible {
+    transform: translateY(0);
+}
+
+.gallery-close-btn {
+    position: sticky;
+    top: 0.5rem;
+    float: right;
+    background: rgba(255,255,255,0.8);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.gallery-close-btn:hover {
+    transform: scale(1.1);
+}
+
+.gallery-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #800f2f;
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+    clear: both;
+}
+
+.gallery-subtitle {
+    text-align: center;
+    color: #590d22;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.polaroid-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.locked-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    opacity: 0.5;
+    filter: blur(2px);
+    cursor: not-allowed;
+}
+
+.upload-section {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: rgba(255,255,255,0.7);
+    border-radius: 9999px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: #800f2f;
+    border: 2px solid rgba(255, 77, 109, 0.3);
+    transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.3);
+}
+
+.slideshow-btn {
+    display: block;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: linear-gradient(45deg, #ff4d6d, #c9184a);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+    transition: all 0.3s ease;
+}
+
+.slideshow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(255, 77, 109, 0.6);
+}
+
+/* ─── Slideshow Overlay ───────────────────────────────── */
+.slideshow-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.9);
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.slideshow-img {
+    max-width: 90%;
+    max-height: 70vh;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 20px 60px rgba(255,77,109,0.4);
+}
+
+.slideshow-caption {
+    font-family: var(--font-heading);
+    color: white;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    text-align: center;
+    margin-top: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* ─── Memory Reveal Popup ────────────────────────────── */
+.memory-reveal-popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    z-index: 9500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.memory-reveal-inner {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: #590d22;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.memory-caption {
+    font-style: italic;
+    color: #800f2f;
+    margin-bottom: 1.5rem;
+}
+
+/* ─── Toast Notification ─────────────────────────────── */
+.toast-msg {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: rgba(50, 20, 30, 0.9);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    z-index: 99999;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.toast-msg.toast-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,53 @@
+/* ─── Mobile Optimization ────────────────────────────── */
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .app-header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .modal-content {
+        padding: 1.5rem;
+    }
+    
+    .modal-text {
+        font-size: 1.4rem;
+    }
+    
+    .polaroid-card {
+        max-width: 85vw;
+    }
+    
+    .floating-widget {
+        width: 90vw;
+        left: 5vw !important;
+    }
+    
+    .toast-msg {
+        bottom: 5rem;
+        max-width: 90vw;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+/* Allow swipe gesture feel via smooth scroll in gallery */
+.polaroid-grid {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+}
+
+/* Tap highlight removal for cleaner mobile feel */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Make touch events feel snappier */
+.feature-btn, .modal-btn {
+    touch-action: manipulation;
+}
